@@ -1,0 +1,10 @@
+CREATE OR REPLACE FUNCTION FN_FORMAT_MONEY (p_amount IN NUMBER) 
+RETURN VARCHAR2 IS
+BEGIN
+    IF p_amount IS NULL THEN
+        RETURN '$0.00';
+    END IF;
+    
+    RETURN '$' || TO_CHAR(p_amount, 'FM999,999,999,999.00');
+END;
+/
